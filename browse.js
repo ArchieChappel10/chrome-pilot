@@ -121,9 +121,12 @@ async function main() {
   await browser.close();
 }
 
-main().catch(err => {
-  console.error(err.message);
-  process.exit(1);
-});
+// Only run main() when executed directly, not when required as a module
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err.message);
+    process.exit(1);
+  });
+}
 
 module.exports = { connect };

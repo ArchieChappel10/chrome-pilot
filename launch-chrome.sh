@@ -32,7 +32,10 @@ fi
   --remote-debugging-port="$PORT" \
   --user-data-dir="$DEBUG_DIR" \
   --no-first-run \
-  --no-default-browser-check &
+  --no-default-browser-check \
+  --hide-crash-restore-bubble \
+  --disable-session-crashed-bubble \
+  "about:blank" &
 
 echo "Chrome launched on debug port $PORT with your profile"
 echo "Connect with: node browse.js https://example.com"
